@@ -7,3 +7,8 @@ build/
 dist/
 .env
 *.DS_Store
+
+# Editor and local environment files
+.vscode/
+.idea/
+.env.local
