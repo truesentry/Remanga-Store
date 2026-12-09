@@ -5,6 +5,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from .forms import ProductForm
 from django.http import JsonResponse
+from django.db.models import Q
 
 
 @login_required
@@ -52,7 +53,9 @@ def products(request):
 
     search = request.GET.get('search', '').strip()
     if search:
-        all_products = all_products.filter(name__icontains=search)
+        all_products = all_products.filter(
+            Q(name__icontains=search) | Q(author__icontains=search)
+        )
 
     category = request.GET.get('category')
     if category:
@@ -150,7 +153,12 @@ def search_autocomplete(request):
 def add_review(request, pk):
     product = get_object_or_404(Product, pk=pk)
     if request.method == 'POST':
-        rating = int(request.POST.get('rating', 5))
+        try:
+            rating = int(request.POST.get('rating', 5))
+        except (TypeError, ValueError):
+            return redirect('product_detail', pk=pk)
+        if rating not in range(1, 6):
+            return redirect('product_detail', pk=pk)
         text = request.POST.get('text', '').strip()
         if text:
             Review.objects.update_or_create(
