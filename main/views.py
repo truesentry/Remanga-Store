@@ -6,6 +6,7 @@ from django.contrib.auth.decorators import login_required
 from .forms import ProductForm
 from django.http import JsonResponse
 from django.db.models import Q
+from decimal import Decimal, InvalidOperation
 
 
 @login_required
@@ -61,18 +62,19 @@ def products(request):
     if category:
         all_products = all_products.filter(category=category)
 
-    min_price = request.GET.get('min_price')
-    max_price = request.GET.get('max_price')
-    if min_price:
+    for parameter, lookup in (
+        ('min_price', 'price__gte'),
+        ('max_price', 'price__lte'),
+    ):
+        raw_price = request.GET.get(parameter, '').strip()
+        if not raw_price:
+            continue
         try:
-            all_products = all_products.filter(price__gte=float(min_price))
-        except ValueError:
-            pass
-    if max_price:
-        try:
-            all_products = all_products.filter(price__lte=float(max_price))
-        except ValueError:
-            pass
+            price = Decimal(raw_price)
+        except InvalidOperation:
+            continue
+        if price.is_finite() and price >= 0:
+            all_products = all_products.filter(**{lookup: price})
 
     return render(request, 'main/products.html', {'products': all_products})
 
@@ -160,7 +162,7 @@ def add_review(request, pk):
         if rating not in range(1, 6):
             return redirect('product_detail', pk=pk)
         text = request.POST.get('text', '').strip()
-        if text:
+        if text and len(text) <= 2000:
             Review.objects.update_or_create(
                 product=product,
                 user=request.user,
