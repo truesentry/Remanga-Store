@@ -4,7 +4,7 @@
 Технології
 - Python / Django
 - Bootstrap 5
-- SQLite
+- SQLite для локального запуску
 - JavaScript (AJAX)
 
 Функціонал
