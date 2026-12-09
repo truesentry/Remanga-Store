@@ -162,7 +162,7 @@ def add_review(request, pk):
         if rating not in range(1, 6):
             return redirect('product_detail', pk=pk)
         text = request.POST.get('text', '').strip()
-        if text:
+        if text and len(text) <= 2000:
             Review.objects.update_or_create(
                 product=product,
                 user=request.user,
