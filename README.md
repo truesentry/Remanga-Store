@@ -26,3 +26,6 @@ pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
+
+Для локальної розробки використовується SQLite; файл бази даних створюється
+командою міграцій у корені проєкту.
