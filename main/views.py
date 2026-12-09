@@ -153,7 +153,12 @@ def search_autocomplete(request):
 def add_review(request, pk):
     product = get_object_or_404(Product, pk=pk)
     if request.method == 'POST':
-        rating = int(request.POST.get('rating', 5))
+        try:
+            rating = int(request.POST.get('rating', 5))
+        except (TypeError, ValueError):
+            return redirect('product_detail', pk=pk)
+        if rating not in range(1, 6):
+            return redirect('product_detail', pk=pk)
         text = request.POST.get('text', '').strip()
         if text:
             Review.objects.update_or_create(
