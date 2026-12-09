@@ -3,5 +3,7 @@ __pycache__/
 *.pyc
 db.sqlite3
 media/
+build/
+dist/
 .env
 *.DS_Store
