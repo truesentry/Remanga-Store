@@ -58,6 +58,15 @@
 
         <div class="col-lg-9">
 
+            <form method="get" class="d-flex gap-2 mb-4" role="search">
+                {% if request.GET.category %}
+                <input type="hidden" name="category" value="{{ request.GET.category }}">
+                {% endif %}
+                <input type="search" name="search" class="form-control"
+                       placeholder="Назва або автор" value="{{ request.GET.search }}">
+                <button class="btn btn-primary" type="submit">Шукати</button>
+            </form>
+
             {% if products %}
             <div class="row g-4">
                 {% for product in products %}
