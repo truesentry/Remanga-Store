@@ -141,7 +141,7 @@
                     <label for="star{{ i }}"><i class="bi bi-star-fill"></i></label>
                     {% endfor %}
                 </div>
-                <textarea name="text" class="form-control mb-3" rows="3"
+                <textarea name="text" class="form-control mb-3" rows="3" maxlength="2000"
                           placeholder="Ваш відгук...">{% if user_review %}{{ user_review.text }}{% endif %}</textarea>
                 <button type="submit" class="btn btn-primary btn-sm px-4">
                     {% if user_review %}Оновити{% else %}Надіслати{% endif %}
