@@ -5,6 +5,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from .forms import ProductForm
 from django.http import JsonResponse
+from django.db.models import Q
 
 
 @login_required
@@ -52,7 +53,9 @@ def products(request):
 
     search = request.GET.get('search', '').strip()
     if search:
-        all_products = all_products.filter(name__icontains=search)
+        all_products = all_products.filter(
+            Q(name__icontains=search) | Q(author__icontains=search)
+        )
 
     category = request.GET.get('category')
     if category:
