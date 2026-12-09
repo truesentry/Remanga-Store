@@ -15,10 +15,14 @@
 - Відгуки та рейтинг
 - Hero-слайдер на головній
 
- Як запустити проєкт
-bashgit clone https://github.com/truesentry/Remanga-Store
-cd django_project
+## Як запустити проєкт
+
+```bash
+git clone https://github.com/truesentry/Remanga-Store.git
+cd Remanga-Store
+python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
+```
